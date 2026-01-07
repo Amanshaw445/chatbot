@@ -1,0 +1,26 @@
+from openai import OpenAI
+
+# Replace 'your_api_key' with your actual OpenAI API key
+client = OpenAI(api_key="xxxxxxxxxxxxxxxxxxxxxxxxxxxx")
+
+def ask_question(question):
+    response = client.chat.completions.create(
+        model="gpt-4o-mini",
+        messages=[
+            {"role": "user", "content": question}
+        ]
+    )
+    return response.choices[0].message.content
+
+def main():
+    print("Ask your questions to ChatGPT. Type 'exit' to quit.")
+    while True:
+        question = input("\nYou: ")
+        if question.lower() in ["exit", "quit"]:
+            break
+
+        answer = ask_question(question)
+        print("ChatGPT:", answer)
+
+if __name__ == "__main__":
+    main()
